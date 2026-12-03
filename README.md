@@ -1,4 +1,4 @@
-# Paper to Slide Images
+# 文献汇报 PPT
 
 **面向文献研究与技术汇报的图片式学术演示文稿生成技能。**
 
@@ -57,12 +57,12 @@
 
 ### 安装
 
-将完整项目目录放入 Codex 的用户技能目录，保持目录名为 `paper-to-slide-images`。常见位置为 `~/.codex/skills/paper-to-slide-images/`；Windows 对应用户目录下的 `.codex/skills/`。安装后重新载入技能，或开启新的会话。
+将完整项目目录放入 Codex 的用户技能目录，保持目录名为 `literature-review-ppt`。常见位置为 `~/.codex/skills/literature-review-ppt/`；Windows 对应用户目录下的 `.codex/skills/`。安装后重新载入技能，或开启新的会话。
 
 ### 完整报告生成
 
 ```text
-使用 $paper-to-slide-images，围绕提供的论文制作约 12 页课程汇报。
+使用 $literature-review-ppt，围绕提供的论文制作约 12 页课程汇报。
 首先完成文献总结、交叉分析和逐页大纲；大纲确定后，参考所附图片的
 视觉风格。先给我检查完整大纲和原图，确认后再生图并导入 PPT。
 同时整理全部实际使用的支撑资料及来源索引。
@@ -71,7 +71,7 @@
 ### 根据已有大纲制作
 
 ```text
-使用 $paper-to-slide-images，根据现有大纲与文献素材制作 PPT。
+使用 $literature-review-ppt，根据现有大纲与文献素材制作 PPT。
 沿用参考图的蓝白配色与图文布局，保留科学图表的坐标、单位和来源。
 逐页检查生成结果，完成 PPTX 封装与资料包整理。
 ```
@@ -109,7 +109,7 @@
 ## 目录结构
 
 ```text
-paper-to-slide-images/
+literature-review-ppt/
 ├── SKILL.md                       # 技能入口与执行流程
 ├── agents/openai.yaml             # Codex 技能界面配置
 ├── assets/
