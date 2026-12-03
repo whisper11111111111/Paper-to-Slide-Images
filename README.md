@@ -38,6 +38,10 @@
 
 示例用于展示页面组织与视觉效果。技术内容应依据具体文献、工况与研究目标重新核验，不应直接套用示例结论与数据。
 
+## 蓝白科研汇报样式参考
+
+本仓库另收录四张用户提供的第三方样式截图，可参考[目标与证据](assets/style-references/blue-white-research/objective-and-evidence.png)、[目录](assets/style-references/blue-white-research/agenda.png)、[并列研究模块](assets/style-references/blue-white-research/parallel-research-panels.png)及[背景与技术路线](assets/style-references/blue-white-research/background-and-roadmap.png)的组织方式。对应的[固定像素版式与交付流程](references/blue-white-research.md)涵盖目录、论文原图和正文页脚留白。
+
 ## 工作流程
 
 | 阶段 | 核心工作 | 阶段产物 |
@@ -110,8 +114,11 @@
 paper-to-slide-images/
 ├── SKILL.md                       # 技能入口与执行流程
 ├── agents/openai.yaml             # Codex 技能界面配置
-├── assets/examples/               # 实际生成的报告页面示例
+├── assets/
+│   ├── examples/                 # 实际生成的报告页面示例
+│   └── style-references/         # 用户提供的样式参考截图
 ├── references/
+│   ├── blue-white-research.md    # 蓝白科研图版坐标与续作流程
 │   ├── evidence.md                # 来源记录与证据边界
 │   ├── image-prompts.md           # 页面生成与定点修订提示词
 │   ├── layout-and-delivery.md     # 固定间距、无页码标号及交付复核
@@ -148,4 +155,4 @@ paper-to-slide-images/
 
 项目代码与自有文档采用 [MIT License](LICENSE)。示例中的第三方论文图表及其衍生呈现不因本仓库的 MIT 许可而重新授权，使用时应遵循原文许可、署名要求及具体素材的权利说明。
 
-公开目录仅保留技能文件与选定的正文展示图片，不包含报告封面、个人身份信息、论文全文或私有任务记录。示例 PNG 的附加元数据已移除。
+公开目录包含技能文件、选定的展示图片与样式参考。第三方样式参考截图保留可见水印，原图权利归相应权利人，项目 MIT 许可不涵盖这些截图。报告封面、个人身份信息、论文全文及私有任务记录在任务目录内管理。

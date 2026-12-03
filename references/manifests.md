@@ -46,7 +46,7 @@ python scripts/extract_pdf_assets.py --spec task/pdf-assets.json --out task/figu
 node scripts/build_image_deck.mjs --manifest task/deck.json --out task/deliverables/report.pptx --build-dir task/build --runtime-modules PATH_TO_NODE_MODULES --presentation-skill-dir PATH_TO_PRESENTATIONS_SKILL --python PATH_TO_PYTHON
 ```
 
-构建器在首次创建前运行该演示文稿技能自带的操作标记一次，调用方不要重复标记。随后导出、逐页渲染、执行结构/布局检查并验证重新导入。输出存在时拒绝覆盖。字体写入`text.style.typeface`，不使用无效的`fontFamily`键。
+以清单所在目录作为任务根目录，输出与构建目录均置于其中，并分别使用交付目录和私有构建目录。演示文稿技能提供操作标记脚本时，构建器自动运行一次。随后导出、逐页渲染、执行结构与布局检查并验证重新导入。输出存在时拒绝覆盖。字体写入`text.style.typeface`，不使用无效的`fontFamily`键。
 
 环境缺少相应能力时说明限制，使用明确可用且用户允许的方案，不假装运行成功或自动安装替代库。
 

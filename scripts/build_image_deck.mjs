@@ -67,13 +67,19 @@ async function main() {
   }
   const marker = path.join(skillDir, 'container_tools/mark_artifact_operation_started.mjs');
   const utils = path.join(skillDir, 'container_tools/artifact_tool_utils.mjs');
-  await fs.access(marker); await fs.access(utils);
+  await fs.access(utils);
   const require = createRequire(import.meta.url);
   const artifactEntry = require.resolve('@oai/artifact-tool', {paths:[runtimeModules]});
   const {Presentation, PresentationFile} = await import(pathToFileURL(artifactEntry).href);
   process.env.RUNTIME_NODE_MODULES = runtimeModules;
-  const marked = spawnSync(process.execPath, [marker,'--operation-kind','create','--expected-output-count','1','--output-format','pptx'], {cwd:skillDir,encoding:'utf8'});
-  if (marked.status !== 0) throw new Error('Operation marker failed: ' + (marked.stderr || marked.stdout));
+  const hasOperationMarker = await fs.access(marker).then(() => true, error => {
+    if (error.code === 'ENOENT') return false;
+    throw error;
+  });
+  if (hasOperationMarker) {
+    const marked = spawnSync(process.execPath, [marker,'--operation-kind','create','--expected-output-count','1','--output-format','pptx'], {cwd:skillDir,encoding:'utf8'});
+    if (marked.status !== 0) throw new Error('Operation marker failed: ' + (marked.error?.message || marked.stderr || marked.stdout));
+  }
   await fs.mkdir(buildDir, {recursive:true});
   await fs.mkdir(path.dirname(finalPath), {recursive:true});
   const presentation = Presentation.create({slideSize:canvas});
@@ -98,7 +104,7 @@ async function main() {
   await (await PresentationFile.exportPptx(presentation)).save(candidatePath);
   const {finalizePresentation} = await import(pathToFileURL(utils).href);
   const fontPolicy = fonts.size ? {basis:'design',families:[...fonts]} : undefined;
-  const result = await finalizePresentation({workspaceDir:path.dirname(buildDir),candidatePath,finalPath,
+  const result = await finalizePresentation({workspaceDir:base,candidatePath,finalPath,
     pythonExecutable:path.resolve(args.python),explicitTotalSlideCount:spec.slides.length,
     requiredNativeTableOwnerSlides:[],requiredNativeChartOwnerSlides:[],fontPolicy,
     integrityValidatorPath:path.join(skillDir,'container_tools/inspect_presentation_package_integrity.py'),
